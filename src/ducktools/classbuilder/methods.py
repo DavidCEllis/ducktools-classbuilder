@@ -1016,8 +1016,8 @@ def class_rich_repr_generator(cls, funcname="__rich_repr__"):
     if content_lines:
         content = "\n".join(content_lines)
     else:
-        # Yield an empty tuple if there are no lines
-        content = "    yield ()"
+        # Yield from an empty tuple if there are no lines
+        content = "    yield from ()"
 
     code = f"def {funcname}(self):\n{content}\n"
     return GeneratedCode(code, globs=globs)
