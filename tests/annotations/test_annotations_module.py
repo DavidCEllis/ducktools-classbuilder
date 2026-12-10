@@ -72,3 +72,14 @@ def test_is_type():
 
     assert is_type(Annotated[list[str], ''], list)
     assert is_type("Annotated[list[str], '']", list)
+
+
+def test_replaced_annotations():
+    # It turns out if something replaces __annotations__ on a class
+    # it doesn't populate __annotations__, it populates __annotations_cache__
+    class Example:
+        a: int
+
+    Example.__annotations__ = {'a': str}
+
+    assert get_ns_annotations(Example.__dict__) == {'a': str}
