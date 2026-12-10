@@ -106,6 +106,10 @@ def get_ns_annotations(ns, cls=None):
                 annotations = annotate(1)  # Format.VALUE is 1
             except Exception:
                 annotations = _reannotate.call_annotate_deferred(annotate, owner=cls)
+        else:
+            # See if `__annotations_cache__` exists
+            # This happens if a user sets `__annotations__` on a class
+            annotations = ns.get("__annotations_cache__")
 
     if annotations is None:
         annotations = {}
